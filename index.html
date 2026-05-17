@@ -1,4 +1,35 @@
-<html>
-<h1> Esta es mi primera página con GitHub Pages </h1>
-<p>¡Gracias GitHub!</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CICS Transaction Server &mdash; Simulador</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="cics-frame">
+    <div id="cics-bezel">
+      <div id="cics-screen" tabindex="0" aria-label="Terminal 3270"></div>
+      <div id="crt-overlay"></div>
+    </div>
+    <div id="cics-legend">
+      <span class="led" id="led-power" title="Power">PWR</span>
+      <span class="led" id="led-tx" title="Transacci&oacute;n activa">TX</span>
+      <span class="led" id="led-input" title="Entrada inhibida">INHIB</span>
+      <span id="cics-help">
+        ENTER = enviar &nbsp;|&nbsp; F1-F24 = PF &nbsp;|&nbsp; ESC = CLEAR &nbsp;|&nbsp;
+        TAB = siguiente campo &nbsp;|&nbsp; escriba <b>CESN</b> para iniciar sesi&oacute;n,
+        <b>CMNU</b> para el men&uacute;
+      </span>
+    </div>
+  </div>
+
+  <noscript>Este simulador requiere JavaScript habilitado.</noscript>
+
+  <script src="js/terminal.js"></script>
+  <script src="js/bms.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/programs.js"></script>
+  <script src="js/main.js"></script>
+</body>
 </html>

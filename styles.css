@@ -1,0 +1,129 @@
+/* CICS Transaction Server - Simulador 3270
+   Estilo "pantalla verde" IBM 3279/3278 */
+
+:root {
+  --crt-green: #2ee65c;
+  --crt-green-dim: #1f9c3e;
+  --crt-bright: #b6ffc8;
+  --crt-amber: #ffb000;
+  --crt-red: #ff5b5b;
+  --crt-cyan: #38e0e0;
+  --crt-blue: #6fa8ff;
+  --crt-white: #e8ffe8;
+  --crt-bg: #020a04;
+  --cell-w: 11px;
+  --cell-h: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0a0d0a radial-gradient(circle at 50% 30%, #142016 0%, #050705 70%);
+  min-height: 100vh;
+  font-family: "Courier New", "DejaVu Sans Mono", monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#cics-frame {
+  padding: 22px;
+}
+
+#cics-bezel {
+  position: relative;
+  background: #11140f;
+  border: 14px solid #1c1f17;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 2px #000,
+    0 18px 48px rgba(0,0,0,0.8),
+    inset 0 0 60px rgba(0,0,0,0.9);
+  padding: 14px;
+}
+
+#cics-screen {
+  background: var(--crt-bg);
+  color: var(--crt-green);
+  width: calc(var(--cell-w) * 80);
+  height: calc(var(--cell-h) * 24);
+  font-size: 16px;
+  line-height: var(--cell-h);
+  letter-spacing: 0;
+  white-space: pre;
+  outline: none;
+  text-shadow: 0 0 4px rgba(46,230,92,0.65);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  cursor: text;
+}
+
+#cics-screen .row { height: var(--cell-h); }
+
+#cics-screen .cell {
+  display: inline-block;
+  width: var(--cell-w);
+  height: var(--cell-h);
+  text-align: center;
+  vertical-align: top;
+}
+
+/* Atributos de campo */
+.cell.bright   { color: var(--crt-bright); font-weight: bold; text-shadow: 0 0 6px rgba(182,255,200,0.9); }
+.cell.dim      { color: var(--crt-green-dim); }
+.cell.dark     { color: transparent; text-shadow: none; }
+.cell.amber    { color: var(--crt-amber); text-shadow: 0 0 5px rgba(255,176,0,0.7); }
+.cell.red      { color: var(--crt-red); text-shadow: 0 0 5px rgba(255,91,91,0.7); }
+.cell.cyan     { color: var(--crt-cyan); text-shadow: 0 0 5px rgba(56,224,224,0.7); }
+.cell.blue     { color: var(--crt-blue); }
+.cell.white    { color: var(--crt-white); font-weight: bold; }
+.cell.input    { color: var(--crt-bright); border-bottom: 1px solid rgba(46,230,92,0.35); }
+.cell.cursor   { background: var(--crt-green); color: #021004; animation: blink 1s steps(1) infinite; }
+.cell.cursor.bright, .cell.cursor.amber, .cell.cursor.input { background: var(--crt-bright); color:#021004;}
+
+@keyframes blink { 50% { background: transparent; color: inherit; } }
+
+/* Efecto CRT */
+#crt-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 14px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0) 0px,
+      rgba(0,0,0,0) 2px,
+      rgba(0,0,0,0.22) 3px,
+      rgba(0,0,0,0) 4px);
+  box-shadow: inset 0 0 90px rgba(0,0,0,0.85);
+}
+
+#cics-legend {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #7da888;
+  font-size: 12px;
+  max-width: calc(var(--cell-w) * 80);
+}
+
+#cics-help { line-height: 1.5; }
+#cics-help b { color: var(--crt-amber); }
+
+.led {
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 3px 7px;
+  border-radius: 3px;
+  border: 1px solid #2a3a2a;
+  color: #3a4f3a;
+  background: #0c120c;
+  user-select: none;
+}
+.led.on        { color: #021004; background: var(--crt-green); border-color: var(--crt-green); }
+.led.on.alert  { color: #1a0000; background: var(--crt-red); border-color: var(--crt-red); }
